@@ -1,0 +1,38 @@
+notes-app/
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── db.js              # PostgreSQL connection
+│   │   │
+│   │   ├── controllers/
+│   │   │   └── noteController.js # logic (create, get, delete)
+│   │   │
+│   │   ├── routes/
+│   │   │   └── noteRoutes.js     # API routes
+│   │   │
+│   │   ├── models/               # (optional for now)
+│   │   │   └── noteModel.js
+│   │   │
+│   │   ├── app.js                # express app setup
+│   │   └── server.js             # server start
+│   │
+│   ├── package.json
+│   └── .env
+│
+├── frontend/
+│   ├── app/ or pages/           # Next.js routing
+│   │   └── page.jsx
+│   │
+│   ├── components/
+│   │   ├── NoteForm.jsx
+│   │   └── NoteList.jsx
+│   │
+│   ├── services/
+│   │   └── api.js               # API calls (fetch/axios)
+│   │
+│   ├── styles/
+│   │
+│   └── package.json
+│
+└── README.md
