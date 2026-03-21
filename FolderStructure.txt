@@ -1,38 +1,53 @@
-notes-app/
-│
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   │   └── db.js              # PostgreSQL connection
-│   │   │
-│   │   ├── controllers/
-│   │   │   └── noteController.js # logic (create, get, delete)
-│   │   │
-│   │   ├── routes/
-│   │   │   └── noteRoutes.js     # API routes
-│   │   │
-│   │   ├── models/               # (optional for now)
-│   │   │   └── noteModel.js
-│   │   │
-│   │   ├── app.js                # express app setup
-│   │   └── server.js             # server start
-│   │
-│   ├── package.json
-│   └── .env
-│
-├── frontend/
-│   ├── app/ or pages/           # Next.js routing
-│   │   └── page.jsx
-│   │
-│   ├── components/
-│   │   ├── NoteForm.jsx
-│   │   └── NoteList.jsx
-│   │
-│   ├── services/
-│   │   └── api.js               # API calls (fetch/axios)
-│   │
-│   ├── styles/
-│   │
-│   └── package.json
-│
-└── README.md
+    noteon/
+    │
+    ├── backend/
+    │   ├── src/
+    │   │   ├── config/
+    │   │   │   └── db.js
+    │   │   ├── middleware/
+    │   │   │   ├── auth.js
+    │   │   │   └── errorHandler.js
+    │   │   ├── models/
+    │   │   │   ├── userModel.js
+    │   │   │   └── noteModel.js
+    │   │   ├── controllers/
+    │   │   │   ├── authController.js
+    │   │   │   └── noteController.js
+    │   │   ├── routes/
+    │   │   │   ├── authRoutes.js
+    │   │   │   └── noteRoutes.js
+    │   │   ├── utils/
+    │   │   │   ├── tokenHelpers.js
+    │   │   │   └── validators.js
+    │   │   └── app.js
+    │   │
+    │   ├── database/
+    │   │   └── schema.sql
+    │   │
+    │   ├── server.js
+    │   ├── package.json
+    │   ├── .env
+    │   └── .env.example
+    │
+    ├── frontend/
+    │   ├── app/
+    │   │   ├── login/
+    │   │   ├── register/
+    │   │   └── notes/
+    │   │
+    │   ├── components/
+    │   │   ├── NoteForm.jsx
+    │   │   ├── NoteList.jsx
+    │   │   └── SearchBar.jsx
+    │   │
+    │   ├── lib/
+    │   │   ├── api.js
+    │   │   └── types.js
+    │   │
+    │   ├── styles/
+    │   │   └── global.css
+    │   ├── package.json
+    │   └── .env.local
+    │
+    └── README.md
+        
