@@ -1,47 +1,48 @@
-const express = require('express');
-const cors = require('cors');
-const dotenv = require('dotenv');
-const pool = require('./src/config/database.js')
-
+const express = require("express");
+const cors = require("cors");
+const dotenv = require("dotenv");
 dotenv.config();
+const { pool, checkDatabaseConnection } = require("./src/config/database");
+const authRoutes = require("./src/routes/authRoutes");
+const noteRoutes = require('./src/routes/noteRoutes')
 
 const app = express();
-const port = 3000;
-const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
+const PORT = process.env.PORT || 5000;
+const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3000";
 
-app.use(cors({
+app.use(
+  cors({
     origin: CLIENT_URL,
     credentials: true,
-}));
-
+  })
+);
 app.use(express.json());
 
-
-app.get('/check', (req, res) => {
-    res.status(200).json({ 
-        ok: true,
-        message: "Backend is running successfully!"
-    });
+app.get("/health", (req, res) => {
+  res.status(200).json({ ok: true, message: "Backend is running" });
 });
 
-app.get('/db-test', async (req, res) => {
-    try{
-        const res = await pool.query('SELECT NOW() as now');
-        res.status(200).json({
-            ok: true,
-            message: "Database connection successful!",
-            time: res.rows[0].now
-        });
-    }
-    catch (error) {
-        console.error('Database test error:', error);
-        res.status(500).json({
-            ok: false,
-            message: "Database connection failed!"
-        });
-    }
+app.get("/db-test", async (req, res) => {
+  try {
+    const result = await pool.query("SELECT NOW() AS now");
+    res.status(200).json({ ok: true, dbTime: result.rows[0].now });
+  } catch (error) {
+    res.status(500).json({ ok: false, error: error.message });
+  }
 });
 
-app.listen(port, () => {
-  console.log(`NoteOn Backend listening at http://localhost:${port}`);
-});
+app.use("/api/auth", authRoutes);
+app.use("/api/notes", noteRoutes);
+
+async function startServer() {
+  const isDbConnected = await checkDatabaseConnection();
+  if (!isDbConnected) {
+    process.exit(1);
+  }
+
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
+  });
+}
+
+startServer();
