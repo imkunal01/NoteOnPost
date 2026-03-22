@@ -8,7 +8,7 @@ const noteRoutes = require('./src/routes/noteRoutes')
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:3000";
+const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5000";
 
 app.use(
   cors({
